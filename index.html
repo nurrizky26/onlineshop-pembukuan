@@ -365,8 +365,8 @@
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-card">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Rekap Stok Pakaian Anak (Ukuran S, M, L, XL)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Ubah angka stok langsung di tabel. Otomatis sinkron dengan Kasir.</p>
+              <h2 class="text-sm font-bold text-slate-900">Rekap Stok & Harga Pakaian Anak (S, M, L, XL)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Ubah stok atau harga jual langsung di tabel. Harga jual otomatis dipakai di Kasir.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <input type="text" id="filterStockSearch" placeholder="Cari model / warna..."
@@ -382,14 +382,15 @@
             <table class="clean-table">
               <thead>
                 <tr>
-                  <th class="text-left min-w-[180px]">Nama Pakaian Anak</th>
-                  <th class="text-left min-w-[120px]">Motif / Warna</th>
-                  <th class="text-center min-w-[72px]">S</th>
-                  <th class="text-center min-w-[72px]">M</th>
-                  <th class="text-center min-w-[72px]">L</th>
-                  <th class="text-center min-w-[72px]">XL</th>
-                  <th class="text-center min-w-[85px]">Total Pcs</th>
-                  <th class="text-center min-w-[95px]">Status</th>
+                  <th class="text-left min-w-[170px]">Nama Pakaian Anak</th>
+                  <th class="text-left min-w-[115px]">Motif / Warna</th>
+                  <th class="text-right min-w-[115px]">Harga Jual (Rp)</th>
+                  <th class="text-center min-w-[66px]">S</th>
+                  <th class="text-center min-w-[66px]">M</th>
+                  <th class="text-center min-w-[66px]">L</th>
+                  <th class="text-center min-w-[66px]">XL</th>
+                  <th class="text-center min-w-[82px]">Total Pcs</th>
+                  <th class="text-center min-w-[90px]">Status</th>
                   <th class="text-center no-print">Hapus</th>
                 </tr>
               </thead>
@@ -553,100 +554,141 @@
       </section>
     </div>
 
-    <!-- ==================== BAGIAN 2: KASIR (BARANG MASUK & KELUAR) ==================== -->
+    <!-- ==================== BAGIAN 2: KASIR (KERANJANG BARANG MASUK & KELUAR) ==================== -->
     <div id="section-kasir" class="hidden space-y-5">
-      <!-- Form Input Kasir -->
+      <!-- Kartu Input + Keranjang Kasir -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Kasir — Pengelolaan Barang Masuk & Keluar</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Setiap transaksi otomatis memperbarui stok ukuran dan tercatat di pembukuan.</p>
+            <h2 class="text-sm font-bold text-slate-900">Kasir — Keranjang Barang Masuk & Keluar</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tambahkan beberapa model & ukuran ke keranjang, lalu simpan sekaligus dalam 1 transaksi.</p>
           </div>
           <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
-            Sinkron Otomatis
+            Harga & Stok Otomatis
           </span>
         </div>
 
-        <form id="kasirForm" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Aktivitas</label>
-            <select id="kasirAction" required
-              class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
-              <option value="keluar">Barang Keluar (Penjualan)</option>
-              <option value="masuk">Barang Masuk (Restok / Tambah)</option>
-            </select>
+        <div class="p-4 space-y-4">
+          <!-- Baris 1: Pengaturan Transaksi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Aktivitas</label>
+              <select id="kasirAction"
+                class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
+                <option value="keluar">Barang Keluar (Penjualan)</option>
+                <option value="masuk">Barang Masuk (Restok / Tambah)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
+              <input type="date" id="kasirDate"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Saluran / Toko</label>
+              <select id="kasirChannel"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
+                <option value="Shopee">Shopee</option>
+                <option value="TikTok Shop">TikTok Shop</option>
+                <option value="Tokopedia">Tokopedia</option>
+                <option value="Lazada">Lazada</option>
+                <option value="WhatsApp / IG">WhatsApp / IG</option>
+                <option value="Umum / Toko">Umum / Toko</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan (Opsional)</label>
+              <input type="text" id="kasirNote" placeholder="Contoh: Order #SHP-102 / Restok"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
-            <input type="date" id="kasirDate" required
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
+          <!-- Baris 2: Pilih Barang untuk Dimasukkan ke Keranjang -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Model Pakaian Anak</label>
+              <select id="kasirProduct"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Ukuran</label>
+              <select id="kasirSize"
+                class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
+                <option value="size_s">Ukuran S</option>
+                <option value="size_m">Ukuran M</option>
+                <option value="size_l">Ukuran L</option>
+                <option value="size_xl">Ukuran XL</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (Pcs)</label>
+              <input type="number" id="kasirQty" min="1" step="1" value="1"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg num focus:outline-none focus:border-blue-600" />
+            </div>
+
+            <div>
+              <label id="kasirUnitLabel" class="block text-xs font-semibold text-slate-700 mb-1">Harga Satuan (Rp)</label>
+              <input type="number" id="kasirUnitPrice" min="0" step="500" placeholder="0"
+                class="w-full px-3 py-2 text-xs font-semibold text-blue-700 border border-slate-300 rounded-lg num focus:outline-none focus:border-blue-600" />
+            </div>
+
+            <div>
+              <button type="button" id="addToCartBtn"
+                class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-3 rounded-lg text-xs transition">
+                + Tambah ke Keranjang
+              </button>
+            </div>
           </div>
 
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Model Pakaian Anak</label>
-            <select id="kasirProduct" required
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
-            </select>
+          <!-- Baris 3: Daftar Keranjang -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">Isi Keranjang (<span id="cartCountBadge">0</span> item)</span>
+              <button type="button" id="clearCartBtn" class="hidden text-xs font-medium text-rose-600 hover:underline">
+                Kosongkan Keranjang
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th class="text-left">Model Pakaian</th>
+                    <th class="text-center">Ukuran</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-right">Harga Satuan</th>
+                    <th class="text-right">Subtotal</th>
+                    <th class="text-center">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody id="kasirCartBody"></tbody>
+              </table>
+            </div>
+            <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-slate-600">Total Pcs: <strong id="cartTotalQty" class="text-slate-900 num">0 pcs</strong></span>
+                <span class="text-slate-600">Total Nominal: <strong id="cartTotalAmount" class="text-base text-blue-700 num">Rp 0</strong></span>
+              </div>
+              <button type="button" id="kasirSubmitBtn" disabled
+                class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-2.5 px-5 rounded-lg text-xs transition shadow-sm">
+                Simpan Semua Transaksi Kasir
+              </button>
+            </div>
           </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Ukuran</label>
-            <select id="kasirSize" required
-              class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
-              <option value="size_s">Ukuran S</option>
-              <option value="size_m">Ukuran M</option>
-              <option value="size_l">Ukuran L</option>
-              <option value="size_xl">Ukuran XL</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (Pcs)</label>
-            <input type="number" id="kasirQty" required min="1" step="1" value="1"
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg num focus:outline-none focus:border-blue-600" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Saluran / Toko</label>
-            <select id="kasirChannel" required
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-600">
-              <option value="Shopee">Shopee</option>
-              <option value="TikTok Shop">TikTok Shop</option>
-              <option value="Tokopedia">Tokopedia</option>
-              <option value="Lazada">Lazada</option>
-              <option value="WhatsApp / IG">WhatsApp / IG</option>
-              <option value="Umum / Toko">Umum / Toko</option>
-            </select>
-          </div>
-
-          <div>
-            <label id="kasirNominalLabel" class="block text-xs font-semibold text-slate-700 mb-1">Total Harga Jual (Rp)</label>
-            <input type="number" id="kasirAmount" min="0" step="1" placeholder="0"
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg num focus:outline-none focus:border-blue-600" />
-          </div>
-
-          <div class="sm:col-span-2 lg:col-span-3">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan (Opsional)</label>
-            <input type="text" id="kasirNote" placeholder="Contoh: Order #SHP-102 / Restok dari konveksi"
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
-          </div>
-
-          <div>
-            <button type="submit" id="kasirSubmitBtn"
-              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg text-xs transition shadow-sm">
-              Simpan Transaksi Kasir
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
 
       <!-- Cek Stok Cepat untuk Kasir -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Stok Pakaian Anak Tersedia</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Pantau sisa stok ukuran S, M, L, XL secara langsung.</p>
+            <h2 class="text-sm font-bold text-slate-900">Stok & Harga Pakaian Anak Tersedia</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pantau harga jual dan sisa stok ukuran S, M, L, XL secara langsung.</p>
           </div>
           <input type="text" id="kasirStockSearch" placeholder="Cari model / warna..."
             class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white w-full sm:w-48 focus:outline-none focus:border-blue-600" />
@@ -657,6 +699,7 @@
               <tr>
                 <th class="text-left">Nama Pakaian Anak</th>
                 <th class="text-left">Motif / Warna</th>
+                <th class="text-right">Harga Jual</th>
                 <th class="text-center">S</th>
                 <th class="text-center">M</th>
                 <th class="text-center">L</th>
@@ -717,7 +760,8 @@
       transactions: [],
       stocks: [],
       hppProducts: [],
-      plans: []
+      plans: [],
+      kasirCart: []
     };
 
     const CATEGORIES_BY_TYPE = {
@@ -777,6 +821,7 @@
           id: 'stk-init-1',
           name: 'Setelan Kaos Katun Anak',
           sku: 'Biru Dino',
+          sell_price: 65000,
           size_s: 12,
           size_m: 15,
           size_l: 8,
@@ -786,6 +831,7 @@
           id: 'stk-init-2',
           name: 'Dress Katun Motif Bunga',
           sku: 'Pink Pastel',
+          sell_price: 85000,
           size_s: 6,
           size_m: 10,
           size_l: 3,
@@ -795,6 +841,7 @@
           id: 'stk-init-3',
           name: 'Celana Chino Pendek Anak',
           sku: 'Khaki',
+          sell_price: 59000,
           size_s: 10,
           size_m: 14,
           size_l: 12,
@@ -872,6 +919,25 @@
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
     }
 
+    function getUnitSellPrice(stockItem) {
+      if (!stockItem) return 0;
+      if (Number(stockItem.sell_price) > 0) return Number(stockItem.sell_price);
+      const nameLower = stockItem.name.toLowerCase();
+      const matchedHpp = state.hppProducts.find(
+        (p) => p.name.toLowerCase().includes(nameLower) || nameLower.includes(p.name.toLowerCase())
+      );
+      return matchedHpp ? Number(matchedHpp.sell_price) || 0 : 0;
+    }
+
+    function getUnitCostPrice(stockItem) {
+      if (!stockItem) return 0;
+      const nameLower = stockItem.name.toLowerCase();
+      const matchedHpp = state.hppProducts.find(
+        (p) => p.name.toLowerCase().includes(nameLower) || nameLower.includes(p.name.toLowerCase())
+      );
+      return matchedHpp ? Number(matchedHpp.cost) || 0 : 0;
+    }
+
     // ==================== DATA LAYER ====================
     async function loadAllData() {
       try {
@@ -909,6 +975,7 @@
         state.stocks = stocks.map((s) => ({
           ...s,
           sku: s.sku || '',
+          sell_price: Number(s.sell_price) || 0,
           size_s: Number(s.size_s) || 0,
           size_m: Number(s.size_m) || 0,
           size_l: Number(s.size_l) || 0,
@@ -993,6 +1060,7 @@
     document.getElementById('logoutBtn').addEventListener('click', () => {
       sessionStorage.removeItem('bizledger_role');
       state.role = null;
+      state.kasirCart = [];
       document.getElementById('loginUsername').value = '';
       document.getElementById('loginPassword').value = '';
       document.getElementById('loginGate').classList.remove('hidden');
@@ -1000,7 +1068,6 @@
 
     // ==================== NAVIGASI 2 TAB UTAMA & SUB-TAB ====================
     function switchMainTab(mainTab) {
-      // Cegah kasir membuka tab pembukuan
       if (state.role === 'kasir' && mainTab === 'pembukuan') {
         mainTab = 'kasir';
       }
@@ -1059,10 +1126,7 @@
 
     // ==================== KALKULASI & RENDER ====================
     function calculateMetrics() {
-      let totalModal = 0;
-      let totalPendapatan = 0;
-      let totalPengeluaran = 0;
-      let totalHpp = 0;
+      let totalModal = 0, totalPendapatan = 0, totalPengeluaran = 0, totalHpp = 0;
 
       for (const tx of state.transactions) {
         const amt = Number(tx.amount) || 0;
@@ -1086,46 +1150,20 @@
     function renderKpiCards() {
       const m = calculateMetrics();
       const cards = [
-        {
-          label: 'Saldo Kas Saat Ini',
-          value: formatSignedRp(m.saldoKas),
-          sub: `Modal disetor: ${formatRp(m.totalModal)}`,
-          accent: 'border-l-4 border-l-blue-600',
-          valCls: 'text-slate-900'
-        },
-        {
-          label: 'Total Penjualan (Omzet)',
-          value: formatRp(m.totalPendapatan),
-          sub: 'Seluruh uang masuk penjualan',
-          accent: 'border-l-4 border-l-emerald-500',
-          valCls: 'text-emerald-700'
-        },
-        {
-          label: 'Total Pengeluaran',
-          value: formatRp(m.totalPengeluaran),
-          sub: `Stok baju (HPP): ${formatRp(m.totalHpp)}`,
-          accent: 'border-l-4 border-l-rose-500',
-          valCls: 'text-rose-700'
-        },
-        {
-          label: 'Laba / Untung Bersih',
-          value: formatSignedRp(m.labaBersih),
-          sub: `Margin bersih: ${m.netMarginPct.toFixed(1)}%`,
-          accent: m.labaBersih >= 0 ? 'border-l-4 border-l-indigo-500' : 'border-l-4 border-l-rose-600',
-          valCls: m.labaBersih >= 0 ? 'text-indigo-700' : 'text-rose-700'
-        }
+        { label: 'Saldo Kas Saat Ini', value: formatSignedRp(m.saldoKas), sub: `Modal disetor: ${formatRp(m.totalModal)}`, accent: 'border-l-4 border-l-blue-600', valCls: 'text-slate-900' },
+        { label: 'Total Penjualan (Omzet)', value: formatRp(m.totalPendapatan), sub: 'Seluruh uang masuk penjualan', accent: 'border-l-4 border-l-emerald-500', valCls: 'text-emerald-700' },
+        { label: 'Total Pengeluaran', value: formatRp(m.totalPengeluaran), sub: `Stok baju (HPP): ${formatRp(m.totalHpp)}`, accent: 'border-l-4 border-l-rose-500', valCls: 'text-rose-700' },
+        { label: 'Laba / Untung Bersih', value: formatSignedRp(m.labaBersih), sub: `Margin bersih: ${m.netMarginPct.toFixed(1)}%`, accent: m.labaBersih >= 0 ? 'border-l-4 border-l-indigo-500' : 'border-l-4 border-l-rose-600', valCls: m.labaBersih >= 0 ? 'text-indigo-700' : 'text-rose-700' }
       ];
 
       document.getElementById('kpiCards').innerHTML = cards
-        .map(
-          (c) => `
+        .map((c) => `
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 ${c.accent}">
             <div class="text-xs font-medium text-slate-500">${c.label}</div>
             <div class="text-lg font-bold num mt-1 ${c.valCls}">${c.value}</div>
             <div class="text-[11px] text-slate-400 mt-1">${c.sub}</div>
           </div>
-        `
-        )
+        `)
         .join('');
     }
 
@@ -1189,14 +1227,7 @@
       const filtered = enriched.filter((tx) => {
         if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
         if (monthFilter && !tx.date.startsWith(monthFilter)) return false;
-        if (
-          search &&
-          !tx.description.toLowerCase().includes(search) &&
-          !tx.category.toLowerCase().includes(search) &&
-          !tx.channel.toLowerCase().includes(search)
-        ) {
-          return false;
-        }
+        if (search && !tx.description.toLowerCase().includes(search) && !tx.category.toLowerCase().includes(search) && !tx.channel.toLowerCase().includes(search)) return false;
         return true;
       });
 
@@ -1253,7 +1284,7 @@
 
       const tbody = document.getElementById('stockTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-8 text-slate-400 text-xs">Belum ada data stok pakaian anak.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-slate-400 text-xs">Belum ada data stok pakaian anak.</td></tr>`;
       } else {
         tbody.innerHTML = filtered
           .map((item) => {
@@ -1270,6 +1301,7 @@
               <tr>
                 <td><input type="text" value="${escapeHtml(item.name)}" onchange="updateStockCell('${item.id}', 'name', this.value)" class="cell-input font-medium text-slate-800" /></td>
                 <td><input type="text" value="${escapeHtml(item.sku)}" placeholder="Warna/Motif" onchange="updateStockCell('${item.id}', 'sku', this.value)" class="cell-input text-slate-600" /></td>
+                <td><input type="number" min="0" step="500" value="${item.sell_price}" onchange="updateStockCell('${item.id}', 'sell_price', this.value)" class="cell-input text-right font-semibold text-blue-700" /></td>
                 <td><input type="number" min="0" step="1" value="${item.size_s}" onchange="updateStockCell('${item.id}', 'size_s', this.value)" class="cell-input text-center font-semibold ${lowCls(item.size_s)}" /></td>
                 <td><input type="number" min="0" step="1" value="${item.size_m}" onchange="updateStockCell('${item.id}', 'size_m', this.value)" class="cell-input text-center font-semibold ${lowCls(item.size_m)}" /></td>
                 <td><input type="number" min="0" step="1" value="${item.size_l}" onchange="updateStockCell('${item.id}', 'size_l', this.value)" class="cell-input text-center font-semibold ${lowCls(item.size_l)}" /></td>
@@ -1290,7 +1322,7 @@
 
       document.getElementById('stockTableFoot').innerHTML = `
         <tr>
-          <td colspan="2" class="text-right">Total Stok (${filtered.length} model)</td>
+          <td colspan="3" class="text-right">Total Stok (${filtered.length} model)</td>
           <td class="text-center num">${sumS}</td>
           <td class="text-center num">${sumM}</td>
           <td class="text-center num">${sumL}</td>
@@ -1301,22 +1333,114 @@
       `;
     }
 
+    // ==================== KERANJANG & HARGA OTOMATIS KASIR ====================
+    function updateKasirUnitPrice() {
+      const action = document.getElementById('kasirAction').value;
+      const prodId = document.getElementById('kasirProduct').value;
+      const unitInput = document.getElementById('kasirUnitPrice');
+      const product = state.stocks.find((s) => s.id === prodId);
+
+      if (!product) {
+        unitInput.value = '';
+        return;
+      }
+
+      if (action === 'keluar') {
+        const unitSell = getUnitSellPrice(product);
+        unitInput.value = unitSell > 0 ? unitSell : '';
+      } else {
+        const unitCost = getUnitCostPrice(product);
+        unitInput.value = unitCost > 0 ? unitCost : '';
+      }
+    }
+
+    function renderKasirCart() {
+      const tbody = document.getElementById('kasirCartBody');
+      const countBadge = document.getElementById('cartCountBadge');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const submitBtn = document.getElementById('kasirSubmitBtn');
+      const totalQtyEl = document.getElementById('cartTotalQty');
+      const totalAmtEl = document.getElementById('cartTotalAmount');
+
+      countBadge.textContent = state.kasirCart.length;
+
+      if (state.kasirCart.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-6 text-slate-400 text-xs">
+              Keranjang masih kosong. Pilih model pakaian lalu klik <strong>+ Tambah ke Keranjang</strong>.
+            </td>
+          </tr>
+        `;
+        clearBtn.classList.add('hidden');
+        submitBtn.disabled = true;
+        totalQtyEl.textContent = '0 pcs';
+        totalAmtEl.textContent = 'Rp 0';
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      submitBtn.disabled = false;
+
+      let totalQty = 0;
+      let totalAmt = 0;
+
+      tbody.innerHTML = state.kasirCart
+        .map((item) => {
+          const subtotal = item.qty * item.unitPrice;
+          totalQty += item.qty;
+          totalAmt += subtotal;
+          return `
+            <tr>
+              <td class="font-medium text-slate-800">
+                ${escapeHtml(item.name)}${item.sku ? ` <span class="text-slate-500 font-normal">(${escapeHtml(item.sku)})</span>` : ''}
+              </td>
+              <td class="text-center">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-xs">${item.sizeLabel}</span>
+              </td>
+              <td class="text-center num font-semibold">${item.qty} pcs</td>
+              <td class="text-right num text-slate-600">${formatRp(item.unitPrice)}</td>
+              <td class="text-right num font-bold text-slate-900">${formatRp(subtotal)}</td>
+              <td class="text-center">
+                <button type="button" onclick="removeFromKasirCart('${item.cartId}')"
+                  class="px-2 py-1 text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-md font-medium">
+                  ✕
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      totalQtyEl.textContent = `${totalQty} pcs`;
+      totalAmtEl.textContent = formatRp(totalAmt);
+    }
+
+    function removeFromKasirCart(cartId) {
+      state.kasirCart = state.kasirCart.filter((c) => c.cartId !== cartId);
+      renderKasirCart();
+    }
+
     function renderKasirSection() {
-      // 1. Populate dropdown produk kasir
       const selectProd = document.getElementById('kasirProduct');
       const prevVal = selectProd.value;
+
       if (state.stocks.length === 0) {
         selectProd.innerHTML = `<option value="">Belum ada model pakaian</option>`;
       } else {
         selectProd.innerHTML = state.stocks
           .map((s) => {
-            const label = `${s.name}${s.sku ? ' — ' + s.sku : ''} (S:${s.size_s} M:${s.size_m} L:${s.size_l} XL:${s.size_xl})`;
+            const price = getUnitSellPrice(s);
+            const priceText = price > 0 ? `${formatRp(price)} | ` : '';
+            const label = `${s.name}${s.sku ? ' — ' + s.sku : ''} (${priceText}S:${s.size_s} M:${s.size_m} L:${s.size_l} XL:${s.size_xl})`;
             return `<option value="${s.id}" ${s.id === prevVal ? 'selected' : ''}>${escapeHtml(label)}</option>`;
           })
           .join('');
       }
 
-      // 2. Tabel stok cepat untuk kasir
+      updateKasirUnitPrice();
+      renderKasirCart();
+
       const q = document.getElementById('kasirStockSearch').value.trim().toLowerCase();
       const filteredStock = state.stocks.filter(
         (s) => !q || s.name.toLowerCase().includes(q) || (s.sku || '').toLowerCase().includes(q)
@@ -1324,11 +1448,12 @@
 
       const stockBody = document.getElementById('kasirStockBody');
       if (filteredStock.length === 0) {
-        stockBody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-400 text-xs">Data stok tidak ditemukan.</td></tr>`;
+        stockBody.innerHTML = `<tr><td colspan="9" class="text-center py-6 text-slate-400 text-xs">Data stok tidak ditemukan.</td></tr>`;
       } else {
         stockBody.innerHTML = filteredStock
           .map((item) => {
             const total = item.size_s + item.size_m + item.size_l + item.size_xl;
+            const unitPrice = getUnitSellPrice(item);
             const badge =
               total === 0
                 ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700">Habis</span>'
@@ -1339,11 +1464,12 @@
               <tr>
                 <td class="font-medium text-slate-800">${escapeHtml(item.name)}</td>
                 <td class="text-slate-600">${escapeHtml(item.sku || '-')}</td>
+                <td class="text-right num font-semibold text-blue-700 whitespace-nowrap">${unitPrice > 0 ? formatRp(unitPrice) : '-'}</td>
                 <td class="text-center num font-semibold ${item.size_s === 0 ? 'text-rose-600' : 'text-slate-800'}">${item.size_s}</td>
                 <td class="text-center num font-semibold ${item.size_m === 0 ? 'text-rose-600' : 'text-slate-800'}">${item.size_m}</td>
                 <td class="text-center num font-semibold ${item.size_l === 0 ? 'text-rose-600' : 'text-slate-800'}">${item.size_l}</td>
                 <td class="text-center num font-semibold ${item.size_xl === 0 ? 'text-rose-600' : 'text-slate-800'}">${item.size_xl}</td>
-                <td class="text-center num font-bold text-blue-700">${total}</td>
+                <td class="text-center num font-bold text-slate-900">${total}</td>
                 <td class="text-center">${badge}</td>
               </tr>
             `;
@@ -1351,7 +1477,6 @@
           .join('');
       }
 
-      // 3. Riwayat transaksi kasir terbaru (yang diawali [Kasir])
       const kasirLogs = [...state.transactions]
         .filter((t) => t.description.startsWith('[Kasir]'))
         .reverse()
@@ -1368,17 +1493,13 @@
               <tr>
                 <td class="font-mono text-xs text-slate-600 whitespace-nowrap">${tx.date}</td>
                 <td class="text-center">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-                    isKeluar ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'
-                  }">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isKeluar ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">
                     ${isKeluar ? 'Barang Keluar' : 'Barang Masuk'}
                   </span>
                 </td>
                 <td class="text-xs text-slate-600 whitespace-nowrap">${escapeHtml(tx.channel)}</td>
                 <td class="text-xs text-slate-800">${escapeHtml(tx.description.replace('[Kasir] ', ''))}</td>
-                <td class="text-right num font-semibold ${isKeluar ? 'text-emerald-700' : 'text-slate-700'}">
-                  ${tx.amount > 0 ? formatRp(tx.amount) : '-'}
-                </td>
+                <td class="text-right num font-semibold ${isKeluar ? 'text-emerald-700' : 'text-slate-700'}">${tx.amount > 0 ? formatRp(tx.amount) : '-'}</td>
               </tr>
             `;
           })
@@ -1542,42 +1663,111 @@
       renderRoadmapTable();
     }
 
-    // ==================== LOGIKA KASIR (SINKRON STOK + BUKU KAS) ====================
+    // ==================== EVENT KERANJANG KASIR ====================
     document.getElementById('kasirAction').addEventListener('change', (e) => {
-      const lbl = document.getElementById('kasirNominalLabel');
-      lbl.textContent = e.target.value === 'keluar' ? 'Total Harga Jual (Rp)' : 'Total Biaya Belanja Stok (Rp)';
+      const lbl = document.getElementById('kasirUnitLabel');
+      lbl.textContent = e.target.value === 'keluar' ? 'Harga Satuan (Rp)' : 'Modal Satuan (Rp)';
+      if (state.kasirCart.length > 0) {
+        state.kasirCart = [];
+        renderKasirCart();
+        showToast('Keranjang dikosongkan karena jenis aktivitas berubah.');
+      }
+      updateKasirUnitPrice();
     });
 
-    document.getElementById('kasirForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('kasirSubmitBtn');
-      const action = document.getElementById('kasirAction').value; // 'keluar' | 'masuk'
-      const date = document.getElementById('kasirDate').value;
+    document.getElementById('kasirProduct').addEventListener('change', updateKasirUnitPrice);
+
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      const action = document.getElementById('kasirAction').value;
       const prodId = document.getElementById('kasirProduct').value;
-      const sizeKey = document.getElementById('kasirSize').value; // size_s, size_m, size_l, size_xl
+      const sizeKey = document.getElementById('kasirSize').value;
       const qty = Math.max(1, parseInt(document.getElementById('kasirQty').value, 10) || 1);
-      const channel = document.getElementById('kasirChannel').value;
-      const amount = Math.max(0, Number(document.getElementById('kasirAmount').value) || 0);
-      const note = document.getElementById('kasirNote').value.trim();
+      const unitPrice = Math.max(0, Number(document.getElementById('kasirUnitPrice').value) || 0);
 
       const product = state.stocks.find((s) => s.id === prodId);
       if (!product) {
-        showToast('Pilih model pakaian anak terlebih dahulu.', true);
+        showToast('Pilih model pakaian terlebih dahulu.', true);
         return;
       }
 
       const sizeLabel = sizeKey.replace('size_', '').toUpperCase();
-      const currentQty = Number(product[sizeKey]) || 0;
+      const currentStock = Number(product[sizeKey]) || 0;
+      const alreadyInCartQty = state.kasirCart
+        .filter((c) => c.productId === prodId && c.sizeKey === sizeKey)
+        .reduce((sum, c) => sum + c.qty, 0);
 
-      if (action === 'keluar' && qty > currentQty) {
-        showToast(`Stok ukuran ${sizeLabel} tidak cukup (tersisa ${currentQty} pcs).`, true);
+      if (action === 'keluar' && qty + alreadyInCartQty > currentStock) {
+        showToast(`Stok ${product.name} Uk.${sizeLabel} tidak cukup (sisa ${currentStock} pcs, di keranjang ${alreadyInCartQty} pcs).`, true);
         return;
       }
 
-      const newQty = action === 'keluar' ? currentQty - qty : currentQty + qty;
-      const descBase = `${action === 'keluar' ? 'Keluar' : 'Masuk'} ${qty} pcs ${product.name}${product.sku ? ' (' + product.sku + ')' : ''} Uk.${sizeLabel}`;
-      const fullDesc = `[Kasir] ${descBase}${note ? ' — ' + note : ''}`;
+      const existing = state.kasirCart.find(
+        (c) => c.productId === prodId && c.sizeKey === sizeKey && c.unitPrice === unitPrice
+      );
 
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.kasirCart.push({
+          cartId: generateId('cart'),
+          productId: product.id,
+          name: product.name,
+          sku: product.sku || '',
+          sizeKey,
+          sizeLabel,
+          qty,
+          unitPrice
+        });
+      }
+
+      document.getElementById('kasirQty').value = 1;
+      renderKasirCart();
+    });
+
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      state.kasirCart = [];
+      renderKasirCart();
+    });
+
+    document.getElementById('kasirSubmitBtn').addEventListener('click', async () => {
+      if (state.kasirCart.length === 0) return;
+
+      const btn = document.getElementById('kasirSubmitBtn');
+      const action = document.getElementById('kasirAction').value;
+      const date = document.getElementById('kasirDate').value || new Date().toISOString().slice(0, 10);
+      const channel = document.getElementById('kasirChannel').value;
+      const note = document.getElementById('kasirNote').value.trim();
+
+      // Hitung perubahan stok per produk (jika 1 produk punya beberapa ukuran di keranjang)
+      const stockUpdatesByProd = {};
+      let grandTotalAmount = 0;
+      const itemSummaryParts = [];
+
+      for (const item of state.kasirCart) {
+        const prod = state.stocks.find((s) => s.id === item.productId);
+        if (!prod) continue;
+
+        if (!stockUpdatesByProd[prod.id]) {
+          stockUpdatesByProd[prod.id] = {
+            size_s: prod.size_s,
+            size_m: prod.size_m,
+            size_l: prod.size_l,
+            size_xl: prod.size_xl
+          };
+        }
+
+        const currentVal = stockUpdatesByProd[prod.id][item.sizeKey];
+        if (action === 'keluar' && item.qty > currentVal) {
+          showToast(`Stok ${prod.name} Uk.${item.sizeLabel} tidak mencukupi.`, true);
+          return;
+        }
+
+        stockUpdatesByProd[prod.id][item.sizeKey] = action === 'keluar' ? currentVal - item.qty : currentVal + item.qty;
+        grandTotalAmount += item.qty * item.unitPrice;
+        itemSummaryParts.push(`${item.qty}x ${item.name}${item.sku ? ' (' + item.sku + ')' : ''} Uk.${item.sizeLabel}`);
+      }
+
+      const fullDesc = `[Kasir] ${action === 'keluar' ? 'Keluar' : 'Masuk'}: ${itemSummaryParts.join(', ')}${note ? ' — ' + note : ''}`;
       const txPayload = {
         id: generateId('tx'),
         date,
@@ -1585,39 +1775,42 @@
         category: action === 'keluar' ? 'Penjualan Pakaian Anak (Langsung)' : 'Belanja Stok / Konveksi (HPP)',
         channel,
         description: fullDesc,
-        amount
+        amount: grandTotalAmount
       };
 
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
 
       try {
-        // 1. Update stok ukuran di database
-        const { error: stockErr } = await db
-          .from('bizledger_stock')
-          .update({ [sizeKey]: newQty })
-          .eq('id', product.id);
-        if (stockErr) throw stockErr;
+        // 1. Update semua stok yang berubah ke database
+        const updatePromises = Object.entries(stockUpdatesByProd).map(([prodId, sizes]) =>
+          db.from('bizledger_stock').update(sizes).eq('id', prodId)
+        );
+        const results = await Promise.all(updatePromises);
+        const failed = results.find((r) => r.error);
+        if (failed) throw failed.error;
 
-        // 2. Catat ke buku kas (sinkron dengan pembukuan)
+        // 2. Simpan 1 transaksi gabungan ke Buku Kas
         const { error: txErr } = await db.from('bizledger_transactions').insert([txPayload]);
         if (txErr) throw txErr;
 
-        // 3. Perbarui state lokal & render ulang semua tampilan
-        product[sizeKey] = newQty;
+        // 3. Perbarui state lokal
+        for (const [prodId, sizes] of Object.entries(stockUpdatesByProd)) {
+          const prod = state.stocks.find((s) => s.id === prodId);
+          if (prod) Object.assign(prod, sizes);
+        }
         state.transactions.push(txPayload);
-        document.getElementById('kasirQty').value = 1;
-        document.getElementById('kasirAmount').value = '';
+        state.kasirCart = [];
         document.getElementById('kasirNote').value = '';
 
         renderAll();
-        showToast(`Berhasil! Stok Uk.${sizeLabel} kini ${newQty} pcs & tercatat di pembukuan.`);
+        showToast('Semua item di keranjang berhasil disimpan & sinkron ke pembukuan.');
       } catch (err) {
         console.error(err);
         showToast('Gagal menyimpan transaksi kasir.', true);
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Transaksi Kasir';
+        btn.textContent = 'Simpan Semua Transaksi Kasir';
+        btn.disabled = state.kasirCart.length === 0;
       }
     });
 
@@ -1751,6 +1944,7 @@
         id: generateId('stk'),
         name: 'Model Pakaian Baru ' + (state.stocks.length + 1),
         sku: '',
+        sell_price: 65000,
         size_s: 0,
         size_m: 0,
         size_l: 0,
@@ -1772,7 +1966,13 @@
     async function updateStockCell(id, field, rawVal) {
       const item = state.stocks.find((s) => s.id === id);
       if (!item) return;
-      const parsed = field === 'name' || field === 'sku' ? String(rawVal).trim() : Math.max(0, parseInt(rawVal, 10) || 0);
+      const parsed =
+        field === 'name' || field === 'sku'
+          ? String(rawVal).trim()
+          : field === 'sell_price'
+          ? Math.max(0, Number(rawVal) || 0)
+          : Math.max(0, parseInt(rawVal, 10) || 0);
+
       item[field] = parsed;
       renderStockTable();
       renderKasirSection();
@@ -1780,7 +1980,7 @@
       try {
         const { error } = await db.from('bizledger_stock').update({ [field]: parsed }).eq('id', id);
         if (error) throw error;
-        showToast('Stok berhasil diperbarui.');
+        showToast('Stok & harga diperbarui.');
       } catch (err) {
         console.error(err);
         showToast('Gagal menyimpan perubahan stok.', true);
@@ -1827,6 +2027,7 @@
       const parsed = field === 'name' ? String(rawVal).trim() : Number(rawVal) || 0;
       prod[field] = parsed;
       renderHppTable();
+      renderKasirSection();
       try {
         const { error } = await db.from('bizledger_hpp').update({ [field]: parsed }).eq('id', id);
         if (error) throw error;
