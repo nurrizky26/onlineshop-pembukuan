@@ -559,15 +559,24 @@
       </section>
     </div>
 
-    <!-- ==================== BAGIAN 2: KASIR (AREA BERWARNA & RESET HARIAN) ==================== -->
+    <!-- ==================== BAGIAN 2: KASIR (AREA BERWARNA, LOGO TRANSPARAN & RESET HARIAN) ==================== -->
     <div id="section-kasir" class="hidden space-y-5">
 
-      <!-- AREA 1 (BIRU): INPUT TRANSAKSI KASIR -->
+      <!-- AREA 1 (BIRU): INPUT TRANSAKSI KASIR + LOGO KOTAK KARDUS TRANSPARAN -->
       <div class="bg-blue-50/40 rounded-xl border border-blue-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 bg-blue-100/70 border-b border-blue-200 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-blue-950">1. Input Barang Masuk & Keluar</h2>
-            <p class="text-xs text-blue-800/80 mt-0.5">Pilih model pakaian & ukuran, lalu masukkan ke keranjang di bawah.</p>
+          <div class="flex items-center gap-3">
+            <!-- Logo Transparan Kotak Barang Kardus -->
+            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-300/60 flex items-center justify-center shrink-0 text-blue-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9-5-9 5m18 0l-9 5m9-5v8l-9 5m0-8L3 8m9 5v8m-9-13v8l9 5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5.5L16.5 10.5" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-blue-950">1. Input Barang Masuk & Keluar</h2>
+              <p class="text-xs text-blue-800/80 mt-0.5">Pilih model pakaian & ukuran, lalu masukkan ke keranjang di bawah.</p>
+            </div>
           </div>
           <span id="kasirTodayBadge" class="px-2.5 py-1 rounded-lg bg-white text-blue-800 border border-blue-200 text-[11px] font-semibold">
             Hari Ini
@@ -652,10 +661,21 @@
         </div>
       </div>
 
-      <!-- AREA 2 (AMBER): KERANJANG KASIR -->
+      <!-- AREA 2 (AMBER): KERANJANG KASIR + LOGO KERANJANG TRANSPARAN -->
       <div class="bg-amber-50/40 rounded-xl border border-amber-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 bg-amber-100/70 border-b border-amber-200 flex items-center justify-between">
-          <span class="text-sm font-bold text-amber-950">2. Keranjang Transaksi (<span id="cartCountBadge">0</span> item)</span>
+        <div class="px-4 py-3 bg-amber-100/70 border-b border-amber-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <!-- Logo Transparan Keranjang Belanja -->
+            <div class="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-300/70 flex items-center justify-center shrink-0 text-amber-800">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-sm font-bold text-amber-950">2. Keranjang Transaksi (<span id="cartCountBadge">0</span> item)</span>
+              <p class="text-xs text-amber-900/75 mt-0.5">Daftar barang yang siap disimpan dalam 1 transaksi.</p>
+            </div>
+          </div>
           <button type="button" id="clearCartBtn" class="hidden text-xs font-semibold text-rose-700 hover:underline">
             Kosongkan Keranjang
           </button>
@@ -687,12 +707,20 @@
         </div>
       </div>
 
-      <!-- AREA 3 (EMERALD): STOK & HARGA TERSEDIA -->
+      <!-- AREA 3 (EMERALD): STOK & HARGA TERSEDIA + LOGO PAKAIAN TRANSPARAN -->
       <div class="bg-emerald-50/30 rounded-xl border border-emerald-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 bg-emerald-100/60 border-b border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-emerald-950">3. Stok & Harga Pakaian Anak Tersedia</h2>
-            <p class="text-xs text-emerald-800/80 mt-0.5">Pantau harga jual dan sisa stok ukuran S, M, L, XL secara langsung.</p>
+          <div class="flex items-center gap-3">
+            <!-- Logo Transparan Baju / Pakaian Anak -->
+            <div class="w-10 h-10 rounded-xl bg-emerald-600/10 border border-emerald-300/70 flex items-center justify-center shrink-0 text-emerald-800">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 4l-4 3 2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 01-8 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-emerald-950">3. Stok & Harga Pakaian Anak Tersedia</h2>
+              <p class="text-xs text-emerald-800/80 mt-0.5">Pantau harga jual dan sisa stok ukuran S, M, L, XL secara langsung.</p>
+            </div>
           </div>
           <input type="text" id="kasirStockSearch" placeholder="Cari model / warna..."
             class="px-2.5 py-1.5 text-xs border border-emerald-300 rounded-lg bg-white w-full sm:w-48 focus:outline-none focus:border-emerald-600" />
@@ -717,12 +745,20 @@
         </div>
       </div>
 
-      <!-- AREA 4 (VIOLET): RIWAYAT KASIR HARI INI (AUTO-RESET SETIAP GANTI HARI) -->
+      <!-- AREA 4 (VIOLET): RIWAYAT KASIR HARI INI + LOGO NOTA/RIWAYAT TRANSPARAN -->
       <div class="bg-violet-50/30 rounded-xl border border-violet-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 bg-violet-100/60 border-b border-violet-200 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-violet-950">4. Transaksi Kasir Hari Ini (<span id="kasirHistoryDateLabel"></span>)</h2>
-            <p class="text-xs text-violet-800/80 mt-0.5">Otomatis reset saat berganti hari. Data hari sebelumnya otomatis masuk ke tab Pembukuan.</p>
+          <div class="flex items-center gap-3">
+            <!-- Logo Transparan Nota / Riwayat Transaksi -->
+            <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-300/70 flex items-center justify-center shrink-0 text-violet-800">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5l-3-2-2 2-2-2-3 2V5a2 2 0 012-2h6a2 2 0 012 2v16z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-violet-950">4. Transaksi Kasir Hari Ini (<span id="kasirHistoryDateLabel"></span>)</h2>
+              <p class="text-xs text-violet-800/80 mt-0.5">Otomatis reset saat berganti hari. Data hari sebelumnya otomatis masuk ke tab Pembukuan.</p>
+            </div>
           </div>
           <span id="kasirTodayTotalBadge" class="px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-900 text-xs font-bold num">
             Total Hari Ini: Rp 0
@@ -777,7 +813,7 @@
       activeMainTab: 'pembukuan',
       currentDay: getTodayDateStr(),
       transactions: [],
-      stocks: [], // Satu sumber data untuk Stok Baju, Hitung HPP, dan Kasir
+      stocks: [],
       plans: [],
       kasirCart: []
     };
@@ -1285,7 +1321,6 @@
         return;
       }
 
-      // Kelompokkan berdasarkan tanggal (daily)
       const grouped = {};
       for (const tx of kasirTxs) {
         if (!grouped[tx.date]) grouped[tx.date] = [];
@@ -1599,7 +1634,6 @@
           .join('');
       }
 
-      // HANYA tampilkan transaksi kasir HARI INI (otomatis kosong jika sudah ganti hari)
       const kasirTodayLogs = [...state.transactions]
         .filter((t) => t.description.startsWith('[Kasir]') && t.date === today)
         .reverse();
