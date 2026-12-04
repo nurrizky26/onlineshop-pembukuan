@@ -212,9 +212,17 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="kpiCards"></div>
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 border-b border-slate-100">
-            <h2 class="text-sm font-bold text-slate-900">Omzet per Marketplace / Saluran</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Perbandingan penjualan bersih pakaian anak sesuai bulan yang dipilih.</p>
+          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center gap-3">
+            <!-- Ikon Transparan Grafik Omzet -->
+            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-200 flex items-center justify-center shrink-0 text-blue-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M9 17V9m4 8v-5m4 5V7" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Omzet per Marketplace / Saluran</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Perbandingan penjualan bersih pakaian anak sesuai bulan yang dipilih.</p>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="clean-table">
@@ -238,8 +246,16 @@
       <!-- SUB-TAB 2: BUKU KAS -->
       <section id="tab-bukukas" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
-            <h2 id="txFormTitle" class="text-sm font-bold text-slate-900">Catat Transaksi Baru</h2>
+          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Input Kas -->
+              <div class="w-9 h-9 rounded-xl bg-blue-600/10 border border-blue-200 flex items-center justify-center shrink-0 text-blue-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <h2 id="txFormTitle" class="text-sm font-bold text-slate-900">Catat Transaksi Baru</h2>
+            </div>
             <button type="button" id="cancelEditTxBtn" class="hidden text-xs text-rose-600 hover:underline font-semibold">
               Batal Edit
             </button>
@@ -305,9 +321,17 @@
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Catatan Buku Kas</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Daftar uang masuk, uang keluar (termasuk plastik/tag), dan saldo kas.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Buku Kas / Dompet -->
+              <div class="w-10 h-10 rounded-xl bg-emerald-600/10 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h3a1 1 0 011 1v4a1 1 0 01-1 1h-3a2 2 0 01-2-2v-2a2 2 0 012-2z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Catatan Buku Kas</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Daftar uang masuk, uang keluar (termasuk plastik/tag), dan saldo kas.</p>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -351,9 +375,17 @@
       <section id="tab-riwayatkasir" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Riwayat Barang Masuk & Keluar Kasir (Per Tanggal)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Rekap harian seluruh transaksi dari tab Kasir. Data hari sebelumnya tetap tersimpan di sini.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Riwayat Nota Kasir -->
+              <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-200 flex items-center justify-center shrink-0 text-violet-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5l-3-2-2 2-2-2-3 2V5a2 2 0 012-2h6a2 2 0 012 2v16z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Riwayat Barang Masuk & Keluar Kasir (Per Tanggal)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Rekap harian seluruh transaksi dari tab Kasir. Data hari sebelumnya tetap tersimpan di sini.</p>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="date" id="dailyKasirDateFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" />
@@ -372,9 +404,17 @@
       <section id="tab-stok" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Rekap Stok & Harga Pakaian Anak (S, M, L, XL)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Daftar barang sama dengan Hitung HPP. Ubah stok atau harga jual langsung di tabel.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Baju / Pakaian Anak -->
+              <div class="w-10 h-10 rounded-xl bg-emerald-600/10 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 4l-4 3 2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 01-8 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Rekap Stok & Harga Pakaian Anak (S, M, L, XL)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Daftar barang sama dengan Hitung HPP. Ubah stok atau harga jual langsung di tabel.</p>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="text" id="filterStockSearch" placeholder="Cari model / warna..."
@@ -413,9 +453,17 @@
       <section id="tab-hpp" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Hitung HPP & Untung per Pakaian Anak</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Menggunakan daftar barang yang sama dengan Stok Baju. Biaya plastik/tag dicatat langsung di Buku Kas.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Kalkulator HPP -->
+              <div class="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-200 flex items-center justify-center shrink-0 text-amber-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Hitung HPP & Untung per Pakaian Anak</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Menggunakan daftar barang yang sama dengan Stok Baju. Biaya plastik/tag dicatat langsung di Buku Kas.</p>
+              </div>
             </div>
             <button type="button" id="addHppRowBtn"
               class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">
@@ -447,17 +495,24 @@
         </div>
       </section>
 
-      <!-- SUB-TAB 6: LAPORAN LABA RUGI (VIEW BY BULANAN SAJA, TANPA CETAK) -->
+      <!-- SUB-TAB 6: LAPORAN LABA RUGI (VIEW BY BULAN & TAHUN SAJA) -->
       <section id="tab-labarugi" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Laporan Laba Rugi Bulanan</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Ringkasan total penjualan dikurangi modal stok baju dan biaya operasional per bulan.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Laporan Laba Rugi -->
+              <div class="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-200 flex items-center justify-center shrink-0 text-indigo-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Laporan Laba Rugi Bulanan</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Ringkasan total penjualan dikurangi modal stok baju dan biaya operasional per bulan.</p>
+              </div>
             </div>
             <div class="flex items-center gap-2">
-              <select id="pnlMonthFilter" class="px-3 py-1.5 text-xs font-medium border border-slate-300 rounded-lg bg-white">
-                <option value="all">Semua Bulan</option>
+              <select id="pnlMonthFilter" class="px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg bg-white text-slate-800">
               </select>
             </div>
           </div>
@@ -480,7 +535,13 @@
       <!-- SUB-TAB 7: RENCANA PENGEMBANGAN -->
       <section id="tab-pengembangan" class="tab-panel hidden space-y-5">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 border-b border-slate-100">
+          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center gap-3">
+            <!-- Ikon Transparan Tambah Rencana -->
+            <div class="w-9 h-9 rounded-xl bg-sky-600/10 border border-sky-200 flex items-center justify-center shrink-0 text-sky-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
             <h2 class="text-sm font-bold text-slate-900">Tambah Rencana Pengembangan Toko</h2>
           </div>
           <form id="roadmapForm" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
@@ -530,9 +591,17 @@
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">Daftar Rencana Pengembangan</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Alokasi dana dari keuntungan untuk membesarkan toko pakaian anak.</p>
+            <div class="flex items-center gap-3">
+              <!-- Ikon Transparan Target / Rencana Pengembangan -->
+              <div class="w-10 h-10 rounded-xl bg-sky-600/10 border border-sky-200 flex items-center justify-center shrink-0 text-sky-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Daftar Rencana Pengembangan</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Alokasi dana dari keuntungan untuk membesarkan toko pakaian anak.</p>
+              </div>
             </div>
             <div id="expansionFundSummary" class="text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg">
               Saran Dana Ekspansi (50% Laba): Rp 0
@@ -595,9 +664,11 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
-              <input type="date" id="kasirDate"
-                class="w-full px-3 py-2 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:border-blue-600" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal (Otomatis Hari Ini)</label>
+              <div id="kasirDateDisplay"
+                class="w-full px-3 py-2 text-xs font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-lg select-none">
+                -
+              </div>
             </div>
 
             <div>
@@ -647,8 +718,8 @@
 
             <div>
               <label id="kasirUnitLabel" class="block text-xs font-semibold text-slate-700 mb-1">Harga Satuan (Rp)</label>
-              <input type="number" id="kasirUnitPrice" min="0" step="500" placeholder="0"
-                class="w-full px-3 py-2 text-xs font-semibold text-blue-700 border border-blue-200 rounded-lg bg-white num focus:outline-none focus:border-blue-600" />
+              <input type="number" id="kasirUnitPrice" min="0" step="500" placeholder="0" readonly
+                class="w-full px-3 py-2 text-xs font-semibold text-blue-700 border border-slate-200 rounded-lg bg-slate-100 cursor-not-allowed num focus:outline-none" />
             </div>
 
             <div>
@@ -799,12 +870,24 @@
     };
 
     // ==================== HELPER TANGGAL LOKAL ====================
+    const NAMA_BULAN = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
     function getTodayDateStr() {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function formatMonthYearLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym;
+      const [y, m] = ym.split('-');
+      const idx = parseInt(m, 10) - 1;
+      return `${NAMA_BULAN[idx] || m} ${y}`;
     }
 
     // ==================== STATE APLIKASI ====================
@@ -960,7 +1043,6 @@
       if (today !== state.currentDay) {
         state.currentDay = today;
         state.kasirCart = [];
-        document.getElementById('kasirDate').value = today;
         renderKasirSection();
       }
     }
@@ -1165,24 +1247,34 @@
       return { totalModal, totalPendapatan, totalPengeluaran, totalHpp, labaBersih, saldoKas, netMarginPct };
     }
 
-    function populateMonthSelect(selectId) {
+    function populateMonthSelect(selectId, includeAll = true) {
       const selectEl = document.getElementById(selectId);
       const currentVal = selectEl.value;
-      const months = [...new Set(state.transactions.map((t) => t.date.slice(0, 7)))].sort().reverse();
+      const todayYM = getTodayDateStr().slice(0, 7);
+      const monthSet = new Set(state.transactions.map((t) => t.date.slice(0, 7)));
+      monthSet.add(todayYM);
+      const months = [...monthSet].sort().reverse();
+
+      const selectedVal = currentVal && (includeAll && currentVal === 'all' || months.includes(currentVal))
+        ? currentVal
+        : includeAll
+        ? 'all'
+        : months[0];
+
       selectEl.innerHTML =
-        `<option value="all">Semua Bulan</option>` +
-        months.map((m) => `<option value="${m}" ${m === currentVal ? 'selected' : ''}>Bulan ${m}</option>`).join('');
+        (includeAll ? `<option value="all" ${selectedVal === 'all' ? 'selected' : ''}>Semua Bulan</option>` : '') +
+        months.map((m) => `<option value="${m}" ${m === selectedVal ? 'selected' : ''}>${formatMonthYearLabel(m)}</option>`).join('');
     }
 
     function renderRingkasan() {
-      populateMonthSelect('summaryMonthFilter');
+      populateMonthSelect('summaryMonthFilter', true);
       const mFilter = document.getElementById('summaryMonthFilter').value;
       const txs = mFilter === 'all' ? state.transactions : state.transactions.filter((t) => t.date.startsWith(mFilter));
       const m = calculateMetrics(txs);
 
       const cards = [
         { label: 'Saldo Kas', value: formatSignedRp(m.saldoKas), sub: `Modal disetor: ${formatRp(m.totalModal)}`, accent: 'border-l-4 border-l-blue-600', valCls: 'text-slate-900' },
-        { label: 'Total Penjualan (Omzet)', value: formatRp(m.totalPendapatan), sub: mFilter === 'all' ? 'Semua periode' : `Periode ${mFilter}`, accent: 'border-l-4 border-l-emerald-500', valCls: 'text-emerald-700' },
+        { label: 'Total Penjualan (Omzet)', value: formatRp(m.totalPendapatan), sub: mFilter === 'all' ? 'Semua periode' : formatMonthYearLabel(mFilter), accent: 'border-l-4 border-l-emerald-500', valCls: 'text-emerald-700' },
         { label: 'Total Pengeluaran', value: formatRp(m.totalPengeluaran), sub: `Stok baju (HPP): ${formatRp(m.totalHpp)}`, accent: 'border-l-4 border-l-rose-500', valCls: 'text-rose-700' },
         { label: 'Laba / Untung Bersih', value: formatSignedRp(m.labaBersih), sub: `Margin bersih: ${m.netMarginPct.toFixed(1)}%`, accent: m.labaBersih >= 0 ? 'border-l-4 border-l-indigo-500' : 'border-l-4 border-l-rose-600', valCls: m.labaBersih >= 0 ? 'text-indigo-700' : 'text-rose-700' }
       ];
@@ -1497,13 +1589,23 @@
       const unitInput = document.getElementById('kasirUnitPrice');
       const product = state.stocks.find((s) => s.id === prodId);
 
+      if (action === 'keluar') {
+        unitInput.readOnly = true;
+        unitInput.classList.add('bg-slate-100', 'cursor-not-allowed', 'border-slate-200');
+        unitInput.classList.remove('bg-white', 'border-blue-200', 'focus:border-blue-600');
+      } else {
+        unitInput.readOnly = false;
+        unitInput.classList.remove('bg-slate-100', 'cursor-not-allowed', 'border-slate-200');
+        unitInput.classList.add('bg-white', 'border-blue-200', 'focus:border-blue-600');
+      }
+
       if (!product) {
         unitInput.value = '';
         return;
       }
 
       if (action === 'keluar') {
-        unitInput.value = product.sell_price > 0 ? product.sell_price : '';
+        unitInput.value = product.sell_price > 0 ? product.sell_price : 0;
       } else {
         unitInput.value = product.cost > 0 ? product.cost : '';
       }
@@ -1579,6 +1681,7 @@
     function renderKasirSection() {
       const today = getTodayDateStr();
       document.getElementById('kasirTodayBadge').textContent = `Tanggal: ${today}`;
+      document.getElementById('kasirDateDisplay').textContent = today;
       document.getElementById('kasirHistoryDateLabel').textContent = today;
 
       const selectProd = document.getElementById('kasirProduct');
@@ -1588,11 +1691,7 @@
         selectProd.innerHTML = `<option value="">Belum ada model pakaian</option>`;
       } else {
         selectProd.innerHTML = state.stocks
-          .map((s) => {
-            const priceText = s.sell_price > 0 ? `${formatRp(s.sell_price)} | ` : '';
-            const label = `${s.name}${s.sku ? ' — ' + s.sku : ''} (${priceText}S:${s.size_s} M:${s.size_m} L:${s.size_l} XL:${s.size_xl})`;
-            return `<option value="${s.id}" ${s.id === prevVal ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-          })
+          .map((s) => `<option value="${s.id}" ${s.id === prevVal ? 'selected' : ''}>${escapeHtml(s.name)}</option>`)
           .join('');
       }
 
@@ -1669,9 +1768,9 @@
     }
 
     function renderPnLTable() {
-      populateMonthSelect('pnlMonthFilter');
+      populateMonthSelect('pnlMonthFilter', false);
       const mFilter = document.getElementById('pnlMonthFilter').value;
-      const txs = mFilter === 'all' ? state.transactions : state.transactions.filter((t) => t.date.startsWith(mFilter));
+      const txs = state.transactions.filter((t) => t.date.startsWith(mFilter));
 
       let revMarketplace = 0, revDirect = 0, revOther = 0;
       let expHpp = 0, expAdmin = 0, expAds = 0, expPacking = 0, expOther = 0;
@@ -1696,7 +1795,7 @@
       const netProfit = grossProfit - totalOpex;
 
       document.getElementById('pnlTableBody').innerHTML = `
-        <tr class="bg-slate-50 font-bold text-slate-800"><td colspan="3">1. PENDAPATAN PENJUALAN</td></tr>
+        <tr class="bg-slate-50 font-bold text-slate-800"><td colspan="3">1. PENDAPATAN PENJUALAN (${formatMonthYearLabel(mFilter).toUpperCase()})</td></tr>
         <tr><td class="pl-6 text-slate-600">Pencairan Marketplace (Shopee, TikTok, dll)</td><td class="text-right num">${formatRp(revMarketplace)}</td><td></td></tr>
         <tr><td class="pl-6 text-slate-600">Penjualan Langsung & Reseller</td><td class="text-right num">${formatRp(revDirect)}</td><td></td></tr>
         <tr><td class="pl-6 text-slate-600">Pemasukan Lainnya</td><td class="text-right num">${formatRp(revOther)}</td><td></td></tr>
@@ -1790,13 +1889,17 @@
       const prodId = document.getElementById('kasirProduct').value;
       const sizeKey = document.getElementById('kasirSize').value;
       const qty = Math.max(1, parseInt(document.getElementById('kasirQty').value, 10) || 1);
-      const unitPrice = Math.max(0, Number(document.getElementById('kasirUnitPrice').value) || 0);
 
       const product = state.stocks.find((s) => s.id === prodId);
       if (!product) {
         showToast('Pilih model pakaian terlebih dahulu.', true);
         return;
       }
+
+      const unitPrice =
+        action === 'keluar'
+          ? Math.max(0, Number(product.sell_price) || 0)
+          : Math.max(0, Number(document.getElementById('kasirUnitPrice').value) || 0);
 
       const sizeLabel = sizeKey.replace('size_', '').toUpperCase();
       const currentStock = Number(product[sizeKey]) || 0;
@@ -1842,7 +1945,7 @@
 
       const btn = document.getElementById('kasirSubmitBtn');
       const action = document.getElementById('kasirAction').value;
-      const date = document.getElementById('kasirDate').value || getTodayDateStr();
+      const date = getTodayDateStr();
       const channel = document.getElementById('kasirChannel').value;
       const note = document.getElementById('kasirNote').value.trim();
 
@@ -2182,7 +2285,7 @@
       const today = getTodayDateStr();
       document.getElementById('txDate').value = today;
       document.getElementById('planDeadline').value = today;
-      document.getElementById('kasirDate').value = today;
+      document.getElementById('kasirDateDisplay').textContent = today;
       populateCategoryDropdown('pendapatan');
       initAuth();
     });
