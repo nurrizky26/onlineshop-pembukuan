@@ -384,7 +384,7 @@
               </div>
               <div>
                 <h2 class="text-sm font-bold text-slate-900">Riwayat Barang Masuk & Keluar Kasir (Per Tanggal)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Rekap harian seluruh transaksi dari tab Kasir. Data hari sebelumnya tetap tersimpan di sini.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Rekap harian seluruh transaksi dari tab Kasir beserta jam transaksi.</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -828,7 +828,7 @@
             </div>
             <div>
               <h2 class="text-sm font-bold text-violet-950">4. Transaksi Kasir Hari Ini (<span id="kasirHistoryDateLabel"></span>)</h2>
-              <p class="text-xs text-violet-800/80 mt-0.5"> Daftar transaksi harian </p>
+              <p class="text-xs text-violet-800/80 mt-0.5">Otomatis reset saat berganti hari. Data hari sebelumnya otomatis masuk ke tab Pembukuan.</p>
             </div>
           </div>
           <span id="kasirTodayTotalBadge" class="px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-900 text-xs font-bold num">
@@ -840,6 +840,7 @@
             <thead>
               <tr>
                 <th class="text-left">Tanggal</th>
+                <th class="text-center">Jam</th>
                 <th class="text-center">Aktivitas</th>
                 <th class="text-left">Saluran</th>
                 <th class="text-left">Rincian Barang</th>
@@ -869,7 +870,7 @@
       kasir: { password: 'kasironline76', role: 'kasir', label: 'Mode Kasir — Barang Masuk & Keluar' }
     };
 
-    // ==================== HELPER TANGGAL LOKAL ====================
+    // ==================== HELPER TANGGAL & JAM LOKAL ====================
     const NAMA_BULAN = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -888,6 +889,15 @@
       const [y, m] = ym.split('-');
       const idx = parseInt(m, 10) - 1;
       return `${NAMA_BULAN[idx] || m} ${y}`;
+    }
+
+    function formatTimeStr(isoStr) {
+      if (!isoStr) return '-';
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return '-';
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
     }
 
     // ==================== STATE APLIKASI ====================
@@ -1397,7 +1407,7 @@
       `;
     }
 
-    // ==================== RIWAYAT KASIR PER TANGGAL DI PEMBUKUAN ====================
+    // ==================== RIWAYAT KASIR PER TANGGAL DI PEMBUKUAN (DENGAN JAM) ====================
     function renderDailyKasirInPembukuan() {
       const dateFilter = document.getElementById('dailyKasirDateFilter').value;
       const monthFilter = document.getElementById('dailyKasirMonthFilter').value;
@@ -1406,7 +1416,11 @@
       const kasirTxs = state.transactions
         .filter((t) => t.description.startsWith('[Kasir]'))
         .filter((t) => (!dateFilter || t.date === dateFilter) && (!monthFilter || t.date.startsWith(monthFilter)))
-        .sort((a, b) => b.date.localeCompare(a.date));
+        .sort((a, b) => {
+          const dateCmp = b.date.localeCompare(a.date);
+          if (dateCmp !== 0) return dateCmp;
+          return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+        });
 
       if (kasirTxs.length === 0) {
         container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">Belum ada riwayat transaksi kasir pada periode yang dipilih.</div>`;
@@ -1440,6 +1454,7 @@
                 <table class="clean-table">
                   <thead>
                     <tr>
+                      <th class="text-center w-20">Jam</th>
                       <th class="text-center w-28">Aktivitas</th>
                       <th class="text-left w-32">Saluran</th>
                       <th class="text-left">Rincian Barang</th>
@@ -1452,6 +1467,7 @@
                         const isKeluar = tx.type === 'pendapatan';
                         return `
                           <tr>
+                            <td class="text-center font-mono text-xs text-slate-600 whitespace-nowrap">${formatTimeStr(tx.created_at)}</td>
                             <td class="text-center">
                               <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isKeluar ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">
                                 ${isKeluar ? 'Barang Keluar' : 'Barang Masuk'}
@@ -1582,7 +1598,7 @@
       `;
     }
 
-    // ==================== KERANJANG & TAMPILAN KASIR (AUTO-RESET HARIAN) ====================
+    // ==================== KERANJANG & TAMPILAN KASIR (AUTO-RESET HARIAN + JAM) ====================
     function updateKasirUnitPrice() {
       const action = document.getElementById('kasirAction').value;
       const prodId = document.getElementById('kasirProduct').value;
@@ -1735,7 +1751,7 @@
 
       const kasirTodayLogs = [...state.transactions]
         .filter((t) => t.description.startsWith('[Kasir]') && t.date === today)
-        .reverse();
+        .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
 
       const todayTotalSales = kasirTodayLogs
         .filter((t) => t.type === 'pendapatan')
@@ -1744,7 +1760,7 @@
 
       const histBody = document.getElementById('kasirHistoryBody');
       if (kasirTodayLogs.length === 0) {
-        histBody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-slate-400 text-xs">Belum ada transaksi kasir hari ini (${today}).</td></tr>`;
+        histBody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400 text-xs">Belum ada transaksi kasir hari ini (${today}).</td></tr>`;
       } else {
         histBody.innerHTML = kasirTodayLogs
           .map((tx) => {
@@ -1752,6 +1768,7 @@
             return `
               <tr>
                 <td class="font-mono text-xs text-slate-600 whitespace-nowrap">${tx.date}</td>
+                <td class="text-center font-mono text-xs text-slate-600 whitespace-nowrap">${formatTimeStr(tx.created_at)}</td>
                 <td class="text-center">
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isKeluar ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">
                     ${isKeluar ? 'Barang Keluar' : 'Barang Masuk'}
@@ -1978,6 +1995,7 @@
       }
 
       const fullDesc = `[Kasir] ${action === 'keluar' ? 'Keluar' : 'Masuk'}: ${itemSummaryParts.join(', ')}${note ? ' — ' + note : ''}`;
+      const nowIso = new Date().toISOString();
       const txPayload = {
         id: generateId('tx'),
         date,
@@ -2006,7 +2024,7 @@
           const prod = state.stocks.find((s) => s.id === prodId);
           if (prod) Object.assign(prod, sizes);
         }
-        state.transactions.push(txPayload);
+        state.transactions.push({ ...txPayload, created_at: nowIso });
         state.kasirCart = [];
         document.getElementById('kasirNote').value = '';
 
@@ -2057,12 +2075,12 @@
           const { error } = await db.from('bizledger_transactions').update(payload).eq('id', editId);
           if (error) throw error;
           const idx = state.transactions.findIndex((t) => t.id === editId);
-          if (idx !== -1) state.transactions[idx] = payload;
+          if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...payload };
           showToast('Transaksi berhasil diperbarui.');
         } else {
           const { error } = await db.from('bizledger_transactions').insert([payload]);
           if (error) throw error;
-          state.transactions.push(payload);
+          state.transactions.push({ ...payload, created_at: new Date().toISOString() });
           showToast('Transaksi berhasil disimpan.');
         }
         resetTransactionForm();
